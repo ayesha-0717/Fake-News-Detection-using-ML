@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #cccccc;
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        textarea {
+            width: 95%;
+            height: 180px;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            margin-top: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1745a0;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Fake News Detection System</h1>
+
+        <p>Enter a news article below to analyze it.</p>
+
+        <form method="POST">
+
+            <textarea
+                name="news"
+                placeholder="Paste your news article here..."
+                required>{{ news_text }}</textarea>
+
+            <br>
+
+            <button type="submit">Analyze News</button>
+
+        </form>
+
+        {% if result %}
+        <div class="result">
+
+            <h2>Prediction: {{ result }}</h2>
+
+            <h3>Model Confidence: {{ confidence }}%</h3>
+
+            <p class="note">
+                This is a machine learning prediction,
+                not a verified fact-check.
+            </p>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
